@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="생산 기록 3년치를 분석해 지그가 닳으면서 라인이 짧게 멈추는 시점을 찾고 교체 주기를 정했습니다.">
+  <title>PWM 생산성 분석과 지그 교체, 김보성</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../details.css">
+</head>
+<body id="top" class="case-page">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span><span>김보성</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html#featured">대표 사례</a>
+        <a href="../index.html#all-projects">전체 프로젝트</a>
+        <a href="../about.html">경력</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell case-main" tabindex="-1">
+    <header class="case-header">
+      <a class="text-link back-link" href="../index.html#all-projects">프로젝트 목록</a>
+      <div class="case-opening">
+        <div>
+          <h1>PWM 생산성 분석과 지그 교체</h1>
+          <p class="case-lead">생산 기록 3년치를 분석해 지그가 닳으면서 라인이 짧게 멈추는 시점을 찾고 교체 주기를 정했습니다.</p>
+        </div>
+        <dl class="case-results">
+          <div><dt>제품 수익성 개선</dt><dd>개당 120원</dd></div>
+          <div><dt>데이터에서 확인한 반복 주기</dt><dd>3–4개월</dd></div>
+        </dl>
+      </div>
+      <dl class="facts">
+        <div><dt>소속 및 기간</dt><dd>디와이오토 <span class="fact-period"><span class="no-wrap">2025.02–05</span></span></dd></div>
+        <div><dt>제 역할</dt><dd>생산성 데이터 분석 및 예방 보전 기준 수립</dd></div>
+        <div><dt>사용 기술</dt><dd>Python, pandas, Matplotlib, 시계열 분석, Control Plan</dd></div>
+      </dl>
+    </header>
+    <div class="case-layout">
+      <nav class="case-rail" aria-label="사례 목차">
+        <a href="#problem">문제</a>
+        <a href="#decision">한 일</a>
+        <a href="#outcome">결과</a>
+        <a href="#artifact">작업 예시</a>
+      </nav>
+      <article class="case-story" aria-label="PWM 생산성 데이터 분석과 예방 보전 상세">
+        <section id="problem" class="chapter">
+          <h2>문제</h2>
+          <ul class="scan-list">
+            <li><strong>반복 정지</strong> <span>지그를 교체하고 몇 달 뒤 생산성이 다시 하락</span></li>
+          </ul>
+        </section>
+        <section id="decision" class="chapter">
+          <h2>한 일</h2>
+          <ul class="scan-list">
+            <li><strong>시계열 분석</strong> <span>생산 기록 3년치를 이동평균으로 비교해 3~4개월 주기와 지그 마모 확인</span></li>
+            <li><strong>예방 교체</strong> <span>관리계획서에 교체 주기 반영, 현장에 체크시트와 주기표 배포</span></li>
+          </ul>
+        </section>
+        <section id="outcome" class="chapter">
+          <h2>결과</h2>
+          <ul class="scan-list">
+            <li><strong>수익성</strong> <span>대상 PWM 제품 개당 120원 개선</span></li>
+            <li><strong>라인 손익</strong> <span>적자에서 흑자로 전환</span></li>
+          </ul>
+        </section>
+        <section id="artifact" class="case-artifact" aria-labelledby="artifact-title">
+          <div class="artifact-intro">
+            <h2 id="artifact-title">생산 기록에서 교체 주기를 정하기까지</h2>
+            <p>생산성 저하가 반복되는 시점과 지그 마모를 비교했습니다.</p>
+          </div>
+          <figure class="case-diagram">
+            <ol class="diagram-steps" role="list">
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/productivity-1.webp" width="480" height="348" alt="생산성 추세선이 약 3~4개월 간격으로 반복해서 하락">
+                </div>
+                <div><strong>생산성 하락 주기 확인</strong><p>3년치 기록을 이동평균으로 비교해 3~4개월 주기를 찾습니다.</p></div>
+              </li>
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/productivity-2.webp" width="480" height="348" alt="끝이 마모된 지그 핀과 교체품의 정상 핀 끝을 비교">
+                </div>
+                <div><strong>지그 마모 확인</strong><p>계절성과 손실 유형을 검토해 마모된 지그를 확인합니다.</p></div>
+              </li>
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/productivity-3.webp" width="480" height="348" alt="정지 위험이 커지기 전에 지그를 예방 교체하는 시점을 표시">
+                </div>
+                <div><strong>마모 주기에 맞춰 예방 교체</strong><p>라인이 멈추기 전에 교체하도록 시점을 정하고, 관리계획서에 반영해 주기표를 현장에 배포했습니다.</p></div>
+              </li>
+            </ol>
+            <figcaption>보안상 현장 원본 사진은 공개하기 어려워, 작업 흐름을 설명하는 일러스트를 사용했습니다.</figcaption>
+          </figure>
+        </section>
+      </article>
+    </div>
+    <nav class="case-next" aria-label="다른 프로젝트">
+      <a class="text-link" href="../index.html#all-projects">전체 프로젝트</a>
+      <a href="inspection-fault.html"><span>다음 사례</span><strong>모터 검사 오류 원인 분석</strong></a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <p><strong>김보성</strong><span>DX 엔지니어</span></p>
+      <div class="footer-links">
+        <a class="text-link" href="mailto:andy9608@naver.com">andy9608@naver.com</a>
+        <a href="#top">맨 위로</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

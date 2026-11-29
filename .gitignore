@@ -1,0 +1,9 @@
+.agents/
+.cache/
+.DS_Store
+.openai/
+.venv/
+__pycache__/
+portfolio-web-deploy.zip
+/DESIGN.md
+/PRODUCT.md

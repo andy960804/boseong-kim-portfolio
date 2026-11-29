@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="종이 점검표를 휴대폰에서 입력하는 웹앱으로 만들어 사내에서 시연했습니다.">
+  <title>설비 일상점검 웹앱, 김보성</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../details.css">
+</head>
+<body id="top" class="case-page">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span><span>김보성</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html#featured">대표 사례</a>
+        <a href="../index.html#all-projects">전체 프로젝트</a>
+        <a href="../about.html">경력</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell case-main" tabindex="-1">
+    <header class="case-header">
+      <a class="text-link back-link" href="../index.html#all-projects">프로젝트 목록</a>
+      <div class="case-opening">
+        <div>
+          <h1>설비 일상점검 웹앱</h1>
+          <p class="case-lead">종이 점검표를 휴대폰에서 입력하는 웹앱으로 만들어 사내에서 시연했습니다.</p>
+        </div>
+        <dl class="case-results">
+          <div><dt>1회 점검 기록 비교, 프로토타입</dt><dd>30 → 15분</dd></div>
+          <div><dt>엑셀에 다시 입력하는 일을 없앨 때 예상 절감 시간</dt><dd>연 약 110시간</dd></div>
+        </dl>
+      </div>
+      <dl class="facts">
+        <div><dt>소속 및 기간</dt><dd>디와이오토 <span class="fact-period"><span class="no-wrap">2025.08–11</span>, 프로토타입</span></dd></div>
+        <div><dt>제 역할</dt><dd>현장 요구사항 정의, 웹앱 개발 및 시연</dd></div>
+        <div><dt>사용 기술</dt><dd>React, Firebase, Vercel, 요구사항 정의</dd></div>
+      </dl>
+    </header>
+    <div class="case-layout">
+      <nav class="case-rail" aria-label="사례 목차">
+        <a href="#problem">문제</a>
+        <a href="#decision">한 일</a>
+        <a href="#outcome">결과</a>
+        <a href="#artifact">작업 예시</a>
+      </nav>
+      <article class="case-story" aria-label="설비 일상점검 웹앱 프로토타입 상세">
+        <section id="problem" class="chapter">
+          <h2>문제</h2>
+          <ul class="scan-list">
+            <li><strong>종이 점검표</strong> <span>월 약 360장 수기 기록을 엑셀에 다시 입력</span></li>
+            <li><strong>설계 범위</strong> <span>PWM 6개 라인, 설비 약 120대, 사용자 약 46명</span></li>
+          </ul>
+        </section>
+        <section id="decision" class="chapter">
+          <h2>한 일</h2>
+          <ul class="scan-list">
+            <li><strong>라인 QR</strong> <span>점검표 열기, 사진 첨부, 작성자 및 시각 자동 기록</span></li>
+            <li><strong>이력과 집계</strong> <span>최근 24시간 내역 조회, 월간 보고서 자동 생성</span></li>
+            <li><strong>구현 및 시연</strong> <span>React 및 Firebase로 만들고 Vercel로 배포해 시연</span></li>
+          </ul>
+        </section>
+        <section id="outcome" class="chapter">
+          <h2>결과</h2>
+          <ul class="scan-list">
+            <li><strong>기록 시간</strong> <span>프로토타입 시연에서 1회 30분 → 15분</span></li>
+            <li><strong>예상 절감</strong> <span>월 약 360장의 엑셀 재입력 제거 시 연 약 110시간</span></li>
+          </ul>
+        </section>
+        <section id="artifact" class="case-artifact" aria-labelledby="artifact-title">
+          <div class="artifact-intro">
+            <h2 id="artifact-title">QR을 찍은 뒤 점검 결과를 기록하는 순서</h2>
+            <p>시연한 웹앱에서 작업자가 따라가는 순서입니다.</p>
+          </div>
+          <figure class="case-diagram">
+            <ol class="diagram-steps" role="list">
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/inspection-app-1.webp" width="480" height="348" alt="라인 QR을 스캔하면 해당 라인의 점검표가 열리는 순서">
+                </div>
+                <div><strong>라인 QR 스캔</strong><p>설비가 속한 라인의 점검표를 엽니다.</p></div>
+              </li>
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/inspection-app-2.webp" width="480" height="348" alt="점검 결과와 특이 사항 사진을 저장할 때 작성자와 기록 시각이 자동으로 함께 저장됨">
+                </div>
+                <div><strong>결과 및 사진 저장</strong><p>작성자와 시각을 자동으로 남기고 24시간 이력을 확인합니다.</p></div>
+              </li>
+              <li>
+                <div class="diagram-panel">
+                  <img src="../assets/case-steps/inspection-app-3.webp" width="480" height="348" alt="저장한 점검 기록이 월간 보고서로 집계되는 예시">
+                </div>
+                <div><strong>엑셀 재입력 없이 월간 집계</strong><p>점검 기록을 다시 옮겨 적는 일을 줄이도록 웹앱 시제품에 월간 보고서 자동 생성을 구현했습니다.</p></div>
+              </li>
+            </ol>
+            <figcaption>보안상 현장 원본 사진은 공개하기 어려워, 작업 흐름을 설명하는 일러스트를 사용했습니다.</figcaption>
+          </figure>
+        </section>
+      </article>
+    </div>
+    <nav class="case-next" aria-label="다른 프로젝트">
+      <a class="text-link" href="../index.html#all-projects">전체 프로젝트</a>
+      <a href="pwm.html"><span>다음 사례</span><strong>PWM 자동화 라인 증설</strong></a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <p><strong>김보성</strong><span>DX 엔지니어</span></p>
+      <div class="footer-links">
+        <a class="text-link" href="mailto:andy9608@naver.com">andy9608@naver.com</a>
+        <a href="#top">맨 위로</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
