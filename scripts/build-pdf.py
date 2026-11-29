@@ -85,15 +85,21 @@ def write_searchable_pdf(source: Path, mappings: Path, output: Path) -> None:
 
 def verify(output: Path, url: str | None) -> None:
     pdf = PdfReader(output)
-    if len(pdf.pages) != 3 or "김보성" not in pdf.pages[0].extract_text():
+    if len(pdf.pages) != 3:
         raise ValueError("Portfolio pages could not be verified.")
+    first_page = pdf.pages[0]
+    page_text = first_page.extract_text()
+    if "김보성" not in page_text:
+        raise ValueError("Portfolio pages could not be verified.")
+    if url is None:
+        return
     links = {
         annotation.get_object()["/A"]["/URI"]
-        for annotation in pdf.pages[0].get("/Annots", [])
+        for annotation in first_page.get("/Annots", [])
         if annotation.get_object().get("/Subtype") == "/Link"
     }
-    if url and url not in links:
-        raise ValueError("The public website link is missing from the PDF.")
+    if url not in page_text or url in links:
+        raise ValueError("The public website address must appear as plain text.")
 
 
 def build(output: Path, url: str | None) -> None:

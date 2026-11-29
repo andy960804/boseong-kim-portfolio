@@ -141,11 +141,10 @@ func previousProjects(_ projects: [Project], y: CGFloat) {
     }
 }
 
-func drawWebsiteLink(_ website: URL, modules: [[Bool]]) {
+func drawWebsiteAddress(_ website: String, modules: [[Bool]]) {
     let qrWidth: CGFloat = 67
     let qrTop: CGFloat = 137
     let qrX = right - qrWidth
-    let textRight = qrX - 10
 
     let moduleWidth = qrWidth / CGFloat(modules.count + 8)
     let qrSquare = CGRect(x: qrX, y: pageHeight - qrTop - qrWidth, width: qrWidth, height: qrWidth)
@@ -162,14 +161,10 @@ func drawWebsiteLink(_ website: URL, modules: [[Bool]]) {
     }
     pdf.fillPath()
     pdf.restoreGState()
-    pdf.setURL(website as CFURL, for: qrSquare)
 
-    let websiteLabel = "포트폴리오 웹 보기"
-    let websiteWidth = text(websiteLabel, textRight, 163, 11.2, semibold, accent, rightAligned: true)
-    rule(textRight - websiteWidth, 166, websiteWidth, accent)
-    pdf.setURL(website as CFURL,
-               for: CGRect(x: textRight - websiteWidth, y: pageHeight - 170, width: websiteWidth, height: 20))
-    text("QR로 열기", textRight, 181, 10, regular, muted, rightAligned: true)
+    let labelWidth = text("웹 포트폴리오", margin, 205, 11, semibold, muted)
+    let addressX = margin + labelWidth + 11
+    text(website, addressX, 205, 11, maxWidth: qrX - addressX - 12)
 }
 
 pdf.beginPDFPage(nil)
@@ -188,10 +183,10 @@ text("공정 문서 검토에 AI를 적용하고,", margin, 155, 14, maxWidth: 3
 text("검사 데이터 분석과 설비 3D 이미지 제작을 자동화했습니다.", margin, 176, 14, maxWidth: 330)
 
 if CommandLine.arguments.count == 5 {
-    let website = URL(string: CommandLine.arguments[3])!
+    let website = CommandLine.arguments[3]
     let matrixURL = URL(fileURLWithPath: CommandLine.arguments[4])
     let modules = try JSONDecoder().decode([[Bool]].self, from: Data(contentsOf: matrixURL))
-    drawWebsiteLink(website, modules: modules)
+    drawWebsiteAddress(website, modules: modules)
 }
 
 heading("대표 성과", y: 235)
