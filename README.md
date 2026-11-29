@@ -13,7 +13,7 @@ python -m pip install -r scripts/pdf-requirements.txt
 python scripts/build-pdf.py
 ```
 
-생성한 PDF는 `dist/포트폴리오_김보성.pdf`에서 확인할 수 있습니다. `--url`로 공개 웹 주소를 지정하면 첫 장에 주소를 일반 텍스트로 표시하고 QR을 추가합니다.
+생성한 PDF는 `dist/포트폴리오_김보성.pdf`에서 확인할 수 있습니다. `--url`로 공개 웹 주소를 지정하면 첫 장에 클릭 가능한 주소와 QR이 추가됩니다.
 
 ## GitHub Pages
 

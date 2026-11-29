@@ -162,9 +162,12 @@ func drawWebsiteAddress(_ website: String, modules: [[Bool]]) {
     pdf.fillPath()
     pdf.restoreGState()
 
-    let labelWidth = text("웹 포트폴리오", margin, 205, 11, semibold, muted)
+    let addressBaseline: CGFloat = 205
+    let labelWidth = text("웹 포트폴리오", margin, addressBaseline, 11, semibold, muted)
     let addressX = margin + labelWidth + 11
-    text(website, addressX, 205, 11, maxWidth: qrX - addressX - 12)
+    let addressWidth = text(website, addressX, addressBaseline, 11, maxWidth: qrX - addressX - 12)
+    let addressRect = CGRect(x: addressX, y: pageHeight - addressBaseline - 4, width: addressWidth, height: 16)
+    pdf.setURL(URL(string: website)! as CFURL, for: addressRect)
 }
 
 pdf.beginPDFPage(nil)

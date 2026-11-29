@@ -93,13 +93,13 @@ def verify(output: Path, url: str | None) -> None:
         raise ValueError("Portfolio pages could not be verified.")
     if url is None:
         return
-    links = {
+    links = [
         annotation.get_object()["/A"]["/URI"]
         for annotation in first_page.get("/Annots", [])
         if annotation.get_object().get("/Subtype") == "/Link"
-    }
-    if url not in page_text or url in links:
-        raise ValueError("The public website address must appear as plain text.")
+    ]
+    if url not in page_text or links.count(url) != 1:
+        raise ValueError("The visible website address must have exactly one link.")
 
 
 def build(output: Path, url: str | None) -> None:
