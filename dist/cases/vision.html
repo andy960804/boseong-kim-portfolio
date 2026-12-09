@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f2">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="촬영마다 다른 제품 위치를 보정해 한 장의 기준 사진 위에 각 불량의 정확한 위치를 표시하는 분석 도구입니다.">
   <title>비전 검사 불량 위치 분석, 김보성</title>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../details.css">
+  <link rel="stylesheet" href="../styles.css?v=editorial-motion-2">
+  <link rel="stylesheet" href="../details.css?v=case-illustrations-1">
 </head>
 <body id="top" class="case-page">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span><span>김보성</span></a>
+      <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span><span>Bosung Kim</span></a>
       <nav aria-label="주 메뉴">
         <a href="../index.html#featured">대표 사례</a>
         <a href="../index.html#all-projects">전체 프로젝트</a>
@@ -75,19 +75,19 @@
           <ol class="diagram-steps" role="list">
             <li>
               <div class="diagram-panel">
-                <img src="../assets/case-steps/vision-1.webp" width="480" height="348" alt="위에서 부품을 촬영해 검사 사진과 불량점 좌표 CSV를 연결">
+                <img src="../assets/case-steps/vision-1.webp?v=redrawn-1" width="960" height="696" decoding="async" alt="위에서 부품을 촬영해 검사 사진과 불량점 좌표 CSV를 연결">
               </div>
               <div><strong>제품 표면 촬영</strong><p>사진과 검사 CSV를 짝지어 불량점 좌표를 읽습니다.</p></div>
             </li>
             <li>
               <div class="diagram-panel">
-                <img src="../assets/case-steps/vision-2.webp" width="480" height="348" alt="보정 전 불량점 6개가 제품 윤곽의 바깥쪽에 흩어짐">
+                <img src="../assets/case-steps/vision-2.webp?v=redrawn-1" width="960" height="696" decoding="async" alt="보정 전 불량점 6개가 제품 윤곽의 바깥쪽에 흩어짐">
               </div>
               <div><strong>보정 전</strong><p>촬영 좌표를 그대로 겹치면 불량점이 제품 윤곽 밖에 찍힐 수 있습니다.</p></div>
             </li>
             <li>
               <div class="diagram-panel">
-                <img src="../assets/case-steps/vision-3.webp" width="480" height="348" alt="보정 후 불량점 6개가 한 장의 기준 사진 위에 각각 다른 위치로 표시됨">
+                <img src="../assets/case-steps/vision-3.webp?v=redrawn-1" width="960" height="696" decoding="async" alt="보정 후 불량점 6개가 한 장의 기준 사진 위에 각각 다른 위치로 표시됨">
               </div>
               <div><strong>보정 후</strong><p>사진마다 다른 제품 위치를 같은 기준으로 보정해, 한 장의 기준 사진 위에 각 불량의 정확한 위치를 표시합니다.</p></div>
             </li>
@@ -100,7 +100,9 @@
           <input type="radio" name="coordinates" id="aligned-view"><label for="aligned-view">보정 후</label>
           <div class="demo-result">
             <div class="preview-plot full-plot" aria-hidden="true">
+              <span class="plot-label">기준 사진</span>
               <div class="target-part">
+                <span class="target-outline"></span>
                 <i style="--x:-12%; --y:23%; --ax:33%; --ay:26%"></i>
                 <i style="--x:23%; --y:-17%; --ax:54%; --ay:23%"></i>
                 <i style="--x:72%; --y:-20%; --ax:81%; --ay:30%"></i>

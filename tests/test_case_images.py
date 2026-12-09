@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import TestCase
+from urllib.parse import urlsplit
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
@@ -47,7 +48,9 @@ class CaseImageTests(TestCase):
                     self.assertEqual(len(images), 1)
                     image = images[0]
                     self.assertTrue(image.get("alt", "").strip())
-                    path = (case.parent / image["src"]).resolve()
+                    source = urlsplit(image["src"])
+                    self.assertFalse(source.scheme or source.netloc)
+                    path = (case.parent / source.path).resolve()
                     self.assertTrue(path.is_relative_to(DIST / "assets"))
                     self.assertTrue(path.is_file(), path)
                     header = path.read_bytes()[:12]
