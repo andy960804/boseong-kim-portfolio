@@ -81,9 +81,11 @@ def resolve_url(value):
     path = parts.path
     if parts.netloc or parts.scheme or not path or path.endswith('.html'):
         return value
+    query = parts.query
     if '/assets/case-steps/' in path:
         path = path.replace('/assets/case-steps/', '/assets/case-steps/en/')
-    return urlunsplit(('', '', '../' + path, parts.query, parts.fragment))
+        query = 'v=english-2'
+    return urlunsplit(('', '', '../' + path, query, parts.fragment))
 
 
 def render(path, catalog):
