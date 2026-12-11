@@ -147,7 +147,7 @@
 }
 .diagram-steps strong { display: block; font-size: 1rem; line-height: 1.42; text-wrap: pretty; }
 .diagram-steps p { margin: .22rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.55; text-wrap: pretty; }
-.case-diagram figcaption, .case-visual figcaption, .artifact-note {
+.case-diagram figcaption, .artifact-note {
   margin-top: .77rem;
   color: var(--muted);
   font-size: .875rem;
@@ -179,7 +179,7 @@
 .demo-control input:checked + label { border-color: var(--panel); background: var(--panel); color: var(--on-panel); }
 .demo-control input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.audit-result, .w05-image-frame { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
+.audit-result { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
 .review-table {
   width: 100%;
   min-width: 27rem;
@@ -273,9 +273,7 @@
 .w05-examples { display: grid; gap: .82rem; margin-top: 1.2rem; }
 .w05-examples section { padding-top: .83rem; border-top: 1px solid var(--line); }
 .w05-examples h3 { margin-bottom: .37rem; font-size: 1.12rem; }
-.case-visual { margin: 1.2rem 0 0; }
-.w05-image-frame { background: var(--white); }
-.w05-image-frame img { display: block; width: 100%; min-width: 44rem; height: auto; }
+.case-evidence { display: flex; flex-wrap: wrap; gap: 0 1.15rem; margin-top: .7rem; }
 
 .case-next {
   display: flex;

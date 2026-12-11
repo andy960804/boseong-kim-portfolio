@@ -7,7 +7,7 @@
   <meta name="description" content="DX 엔지니어 김보성의 포트폴리오. 비전 검사 불량 위치 경향 분석 툴, PWM 자동화 라인 증설, AI 해커톤 사례를 소개합니다.">
   <title>김보성, DX 엔지니어 포트폴리오</title>
   <link rel="preload" href="assets/fonts/archivo-display-light.woff2?v=2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=boseong-name-1">
+  <link rel="stylesheet" href="styles.css?v=bid-preview-1">
   <script src="motion.js?v=1" defer></script>
   <script src="language.js" defer></script>
 </head>
@@ -79,36 +79,55 @@
             </div>
           </a>
         </article>
-        <article class="feature-card feature-card--hackathon" data-reveal>
-          <a href="cases/ax-hackathon.html" aria-labelledby="feature-ax-title">
-            <div class="feature-media feature-comparison">
-              <div class="comparison-window">
-                <header class="comparison-header">
-                  <strong>납품 대안 비교</strong>
-                  <span>대회용 가상 데이터</span>
-                </header>
-                <img class="comparison-screenshot" src="assets/w05-supply-comparison.webp" width="1112" height="271" alt="실제 구현 화면. 세 납품안의 미납 기간, 예상 지연 위약금 및 제안 물량 비교" loading="lazy" decoding="async">
-                <table class="comparison-table" aria-label="납품 대안별 협상 전 미납 기간과 예상 위약금">
-                  <thead><tr><th scope="col">납품 조건</th><th scope="col">미납 기간</th><th scope="col">예상 위약금</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">일정 유지</th><td>3개월</td><td>4,000만 원</td></tr>
-                    <tr><th scope="row">물량 축소</th><td>12개월</td><td>2억 600만 원</td></tr>
-                    <tr><th scope="row">납기 연기</th><td>15개월</td><td>32억 600만 원</td></tr>
-                  </tbody>
-                </table>
+        <article class="feature-card feature-card--hackathon" id="bid-preview" aria-labelledby="feature-ax-title">
+          <div class="feature-copy">
+            <h3 id="feature-ax-title">AI 수주 검토 도구</h3>
+            <p class="feature-origin">삼일PwC AX 해커톤, 개인 참가</p>
+            <p class="feature-result">기존 납품을 지키면서 새 주문을 받을 수 있는지 검토</p>
+            <p class="feature-result">해당 과제 참가자 2,916명 중 <strong class="no-wrap">상위 5%</strong></p>
+          </div>
+          <div class="bid-preview">
+            <ol class="bid-flow" aria-label="수주 검토 흐름" role="list">
+              <li><span>AI</span><strong>회신에서 납품 조건 추출</strong></li>
+              <li><span>Python</span><strong>월별 공급 가능량과 위약금 계산</strong></li>
+              <li><span>담당자</span><strong>납품안 비교 후 승인 요청</strong></li>
+            </ol>
+            <fieldset class="bid-options" aria-describedby="bid-note">
+              <legend>납품안을 눌러 비교해 보세요</legend>
+              <input type="radio" name="bid-option" id="bid-keep" aria-controls="bid-keep-result" checked>
+              <label for="bid-keep">일정 유지</label>
+              <input type="radio" name="bid-option" id="bid-reduce" aria-controls="bid-reduce-result">
+              <label for="bid-reduce">물량 축소</label>
+              <input type="radio" name="bid-option" id="bid-delay" aria-controls="bid-delay-result">
+              <label for="bid-delay">납기 연기</label>
+              <div class="bid-results">
+                <dl id="bid-keep-result">
+                  <div><dt>납품 시작일</dt><dd><time datetime="2026-10-01">2026.10.01</time></dd></div>
+                  <div><dt>미납 기간</dt><dd>3개월</dd></div>
+                  <div><dt>예상 위약금</dt><dd>4,000만 원</dd></div>
+                  <div><dt>제안 물량</dt><dd>1,500,000개</dd></div>
+                </dl>
+                <dl id="bid-reduce-result">
+                  <div><dt>납품 시작일</dt><dd><time datetime="2026-10-01">2026.10.01</time></dd></div>
+                  <div><dt>미납 기간</dt><dd>12개월</dd></div>
+                  <div><dt>예상 위약금</dt><dd>2억 600만 원</dd></div>
+                  <div><dt>제안 물량</dt><dd>1,473,617개</dd></div>
+                </dl>
+                <dl id="bid-delay-result">
+                  <div><dt>납품 시작일</dt><dd><time datetime="2027-04-01">2027.04.01</time></dd></div>
+                  <div><dt>미납 기간</dt><dd>15개월</dd></div>
+                  <div><dt>예상 위약금</dt><dd>32억 600만 원</dd></div>
+                  <div><dt>제안 물량</dt><dd>1,125,000개</dd></div>
+                </dl>
               </div>
-            </div>
-            <div class="feature-copy">
-              <h3 id="feature-ax-title">AI 수주 검토 도구</h3>
-              <p class="feature-origin">삼일PwC AX 해커톤, 개인 참가</p>
-              <p class="feature-result">기존 납품을 지키면서 새 주문을 받을 수 있는지 검토</p>
-              <p class="feature-result">해당 과제 참가자 2,916명 중 <strong class="no-wrap">상위 5%</strong></p>
-            </div>
-          </a>
+            </fieldset>
+            <p class="feature-note" id="bid-note">대회용 가상 데이터입니다. 미납 기간과 위약금은 협상 전 추산입니다.</p>
+          </div>
+          <a class="text-link direction-link" href="cases/ax-hackathon.html">해커톤 프로젝트 상세</a>
         </article>
       </div>
       <div class="gallery-end">
-        <p class="feature-note">보안상 설비 사진 두 장은 AI로 만든 예시입니다. 해커톤 비교표는 실제 구현 화면의 가상 데이터를 보여줍니다.</p>
+        <p class="feature-note">보안상 비전 검사 및 PWM 설비 사진은 AI로 만든 예시입니다.</p>
         <a class="text-link direction-link" href="#all-projects">전체 프로젝트 보기</a>
       </div>
     </section>
