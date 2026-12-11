@@ -15,7 +15,6 @@ function careerDuration(start, now) {
   return {
     years: Math.floor(completedMonths / 12),
     months: completedMonths % 12,
-    asOf: `${year}-${month}-${day}`,
   };
 }
 
@@ -23,21 +22,12 @@ function renderCareerDuration() {
   const now = new Date();
   const language = document.documentElement.lang;
   const duration = document.querySelector('[data-career-start]');
-  const asOfDate = document.querySelector('[data-career-as-of]');
-  const { years, months, asOf } = careerDuration(duration.dataset.careerStart, now);
+  const { years, months } = careerDuration(duration.dataset.careerStart, now);
 
   duration.dateTime = `P${years}Y${months}M`;
   duration.textContent = language === 'ko'
     ? `${years}년 ${months}개월`
     : `${years} ${years === 1 ? 'year' : 'years'}, ${months} ${months === 1 ? 'month' : 'months'}`;
-  asOfDate.dateTime = asOf;
-  asOfDate.textContent = new Intl.DateTimeFormat(language, {
-    timeZone: careerTimeZone,
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(now);
-  asOfDate.closest('[hidden]')?.removeAttribute('hidden');
 }
 
 renderCareerDuration();

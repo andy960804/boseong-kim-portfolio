@@ -7,7 +7,7 @@
   <meta name="description" content="DX 엔지니어 김보성의 포트폴리오. 비전 검사 불량 위치 경향 분석 툴, PWM 자동화 라인 증설, AI 해커톤 사례를 소개합니다.">
   <title>김보성, DX 엔지니어 포트폴리오</title>
   <link rel="preload" href="assets/fonts/archivo-display-light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=bilingual-1">
+  <link rel="stylesheet" href="styles.css?v=featured-photos-1">
   <script src="motion.js?v=1" defer></script>
   <script src="language.js" defer></script>
 </head>
@@ -58,7 +58,7 @@
         <article class="feature-card" data-reveal>
           <a href="cases/vision.html" aria-labelledby="feature-vision-title">
             <div class="feature-media">
-              <img class="feature-art feature-vision" src="assets/featured/vision-cover.webp" width="1360" height="907" alt="비전 검사 카메라 아래에 금속 부품을 올려 놓는 예시" decoding="async">
+              <img class="feature-art feature-vision" src="assets/featured/vision-cover.webp?v=2" width="1360" height="907" alt="비전 검사 카메라와 그 아래 지그에 놓인 금속 부품 예시" decoding="async">
             </div>
             <div class="feature-copy">
               <h3 id="feature-vision-title">비전 검사 불량 위치 경향 분석 툴</h3>
@@ -70,7 +70,7 @@
         <article class="feature-card feature-card--pwm" data-reveal>
           <a href="cases/pwm.html" aria-labelledby="feature-pwm-title">
             <div class="feature-media">
-              <img class="feature-art" src="assets/featured/pwm-cover.webp" width="1360" height="907" alt="회전식 공급기에서 모터 부품이 한 줄로 이송되는 예시" decoding="async">
+              <img class="feature-art" src="assets/featured/pwm-cover.webp?v=2" width="1360" height="907" alt="회전식 공급기에서 모터 부품이 한 줄로 이송되는 예시" decoding="async">
             </div>
             <div class="feature-copy">
               <h3 id="feature-pwm-title">PWM 자동화 라인 증설</h3>
@@ -81,19 +81,34 @@
         </article>
         <article class="feature-card feature-card--hackathon" data-reveal>
           <a href="cases/ax-hackathon.html" aria-labelledby="feature-ax-title">
-            <div class="feature-media">
-              <img class="feature-art feature-hackathon" src="assets/featured/hackathon-cover.webp" width="1360" height="680" alt="노트북에서 납품 조건 비교표를 살펴보는 예시" loading="lazy" decoding="async">
+            <div class="feature-media feature-comparison">
+              <div class="comparison-window">
+                <header class="comparison-header">
+                  <strong>납품 대안 비교</strong>
+                  <span>대회용 가상 데이터</span>
+                </header>
+                <img class="comparison-screenshot" src="assets/w05-supply-comparison.webp" width="1112" height="271" alt="실제 구현 화면. 세 납품안의 미납 기간, 예상 지연 위약금 및 제안 물량 비교" loading="lazy" decoding="async">
+                <table class="comparison-table" aria-label="납품 대안별 협상 전 미납 기간과 예상 위약금">
+                  <thead><tr><th scope="col">납품 조건</th><th scope="col">미납 기간</th><th scope="col">예상 위약금</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">일정 유지</th><td>3개월</td><td>4,000만 원</td></tr>
+                    <tr><th scope="row">물량 축소</th><td>12개월</td><td>2억 600만 원</td></tr>
+                    <tr><th scope="row">납기 연기</th><td>15개월</td><td>32억 600만 원</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
             <div class="feature-copy">
               <h3 id="feature-ax-title">AI 수주 검토 도구</h3>
               <p class="feature-origin">삼일PwC AX 해커톤, 개인 참가</p>
+              <p class="feature-result">기존 납품을 지키면서 새 주문을 받을 수 있는지 검토</p>
               <p class="feature-result">해당 과제 참가자 2,916명 중 <strong class="no-wrap">상위 5%</strong></p>
             </div>
           </a>
         </article>
       </div>
       <div class="gallery-end">
-        <p class="feature-note">실제 현장 사진은 보안상 공개하기 어려워 작업을 설명하는 예시 이미지를 AI로 제작했습니다.</p>
+        <p class="feature-note">보안상 설비 사진 두 장은 AI로 만든 예시입니다. 해커톤 비교표는 실제 구현 화면의 가상 데이터를 보여줍니다.</p>
         <a class="text-link direction-link" href="#all-projects">전체 프로젝트 보기</a>
       </div>
     </section>

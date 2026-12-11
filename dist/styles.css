@@ -215,8 +215,22 @@ main:focus { outline: none; }
 .feature-result { font-size: .97rem; }
 .feature-result strong { color: var(--ink); }
 .feature-card--hackathon { grid-column: 1 / -1; }
-.feature-card--hackathon .feature-media { aspect-ratio: 2.7; }
-.feature-hackathon { object-position: 50% 58%; }
+.feature-card--hackathon .feature-comparison {
+  aspect-ratio: auto;
+  padding: clamp(.7rem, 4vw, 3.5rem);
+  background: #eae8e4;
+}
+.comparison-window { max-width: 69.5rem; margin-inline: auto; overflow: hidden; border: 1px solid #d9d6d0; border-radius: .75rem; background: var(--white); box-shadow: 0 .4rem 1.4rem rgb(44 37 24 / 8%); }
+.comparison-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .7rem; padding: .7rem clamp(.55rem, 2vw, 1.15rem); border-bottom: 1px solid #d9d6d0; }
+.comparison-header strong { font-size: clamp(.98rem, 1.7vw, 1.3rem); }
+.comparison-header span { color: var(--muted); font-size: .82rem; }
+.comparison-table { display: none; width: 100%; border-collapse: collapse; font-size: clamp(.79rem, 1.5vw, 1.1rem); text-align: left; font-variant-numeric: tabular-nums; }
+.comparison-table :is(th, td) { padding: clamp(.42rem, 1.7vw, .9rem) clamp(.36rem, 2vw, 1.15rem); border-bottom: 1px solid #edebe8; }
+.comparison-table thead { background: #f4f2ee; }
+.comparison-table td { white-space: nowrap; }
+.comparison-table tr:last-child :is(th, td) { border-bottom: 0; }
+html[lang="en"] .comparison-screenshot { display: none; }
+html[lang="en"] .comparison-table { display: table; }
 .gallery-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .18rem 1rem; margin-top: 1rem; }
 .gallery-end a { font-size: .91rem; }
 .feature-note { color: var(--muted); font-size: .86rem; text-wrap: pretty; }
@@ -289,6 +303,8 @@ main:focus { outline: none; }
 @media (max-width: 46rem) {
   .project-rows a { grid-template-columns: minmax(0, 1fr) auto; padding: .7rem .1rem; }
   .project-rows a::after { grid-column: 2; grid-row: 1 / span 2; }
+  .comparison-screenshot { display: none; }
+  .comparison-table { display: table; }
 }
 
 @media (max-width: 39rem) {
@@ -298,7 +314,6 @@ main:focus { outline: none; }
   .masthead nav a { font-size: .84rem; }
   .opening-actions { gap: .4rem .9rem; }
   .featured-grid { grid-template-columns: minmax(0, 1fr); }
-  .feature-card--hackathon .feature-media { aspect-ratio: 1.75; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
