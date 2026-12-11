@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Archivo Display";
-  src: url("assets/fonts/archivo-display-light.woff2") format("woff2");
+  src: url("assets/fonts/archivo-display-light.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 410;
   font-display: swap;
@@ -163,7 +163,7 @@ main:focus { outline: none; }
   letter-spacing: -.035em;
   white-space: nowrap;
 }
-.opening-name { font-size: min(18vw, 16.7rem); font-size: 19cqw; text-align: center; }
+.opening-name { font-size: min(15vw, 14rem); font-size: 15.9cqw; text-align: center; }
 .opening-copy { margin-top: clamp(2.35rem, 5.65vw, 5.85rem); text-align: center; }
 .opening-lead {
   max-width: 58rem;
