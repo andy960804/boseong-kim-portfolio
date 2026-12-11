@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Build the English portfolio
+        run: python scripts/build-english.py
       - name: Generate the PDF with the website address and QR
         env:
           PORTFOLIO_URL: ${{ steps.pages.outputs.base_url }}

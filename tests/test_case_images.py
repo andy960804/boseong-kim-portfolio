@@ -1,5 +1,7 @@
 from html.parser import HTMLParser
+import json
 from pathlib import Path
+import runpy
 from unittest import TestCase
 from urllib.parse import urlsplit
 
@@ -41,20 +43,36 @@ class CaseImageTests(TestCase):
         self.assertTrue(cases)
         for case in cases:
             with self.subTest(case=case.stem):
-                steps = DiagramSteps(case.read_text(encoding="utf-8")).steps
-                self.assertEqual(len(steps), 3)
-                paths = set()
-                for images in steps:
-                    self.assertEqual(len(images), 1)
-                    image = images[0]
-                    self.assertTrue(image.get("alt", "").strip())
-                    source = urlsplit(image["src"])
-                    self.assertFalse(source.scheme or source.netloc)
-                    path = (case.parent / source.path).resolve()
-                    self.assertTrue(path.is_relative_to(DIST / "assets"))
-                    self.assertTrue(path.is_file(), path)
-                    header = path.read_bytes()[:12]
-                    self.assertEqual(header[:4], b"RIFF")
-                    self.assertEqual(header[8:12], b"WEBP")
-                    paths.add(path)
-                self.assertEqual(len(paths), len(steps))
+                self.check_case_images(case, case.read_text(encoding="utf-8"), DIST / "assets" / "case-steps")
+
+    def test_english_pages_are_translated_and_link_back_to_the_original(self):
+        builder = runpy.run_path(DIST.parent / "scripts" / "build-english.py")
+        catalog = json.loads(builder["CATALOG"].read_text(encoding="utf-8"))
+        for source in builder["PAGES"]:
+            with self.subTest(page=source):
+                destination = DIST / "en" / source
+                html, missing = builder["render"](source, catalog)
+                self.assertFalse(missing)
+                self.assertIn('<html lang="en">', html)
+                self.assertIn(f'href="{builder["relpath"](DIST / source, destination.parent)}" lang="ko" hreflang="ko">한국어</a>', html)
+                if source.parent.name == "cases":
+                    self.check_case_images(destination, html, DIST / "assets" / "case-steps" / "en")
+
+    def check_case_images(self, case, html, assets):
+        steps = DiagramSteps(html).steps
+        self.assertEqual(len(steps), 3)
+        paths = set()
+        for images in steps:
+            self.assertEqual(len(images), 1)
+            image = images[0]
+            self.assertTrue(image.get("alt", "").strip())
+            source = urlsplit(image["src"])
+            self.assertFalse(source.scheme or source.netloc)
+            path = (case.parent / source.path).resolve()
+            self.assertTrue(path.is_relative_to(assets))
+            self.assertTrue(path.is_file(), path)
+            header = path.read_bytes()[:12]
+            self.assertEqual(header[:4], b"RIFF")
+            self.assertEqual(header[8:12], b"WEBP")
+            paths.add(path)
+        self.assertEqual(len(paths), len(steps))

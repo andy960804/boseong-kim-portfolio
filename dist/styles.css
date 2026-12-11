@@ -50,6 +50,7 @@ h1, h2 { text-wrap: balance; }
 a { color: inherit; text-underline-offset: .21em; touch-action: manipulation; }
 img { display: block; width: 100%; max-width: 100%; height: auto; }
 .no-wrap { white-space: nowrap; }
+[lang="en"] .no-wrap { white-space: normal; }
 [hidden] { display: none !important; }
 ::selection { background: #dbdfeb; color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -69,6 +70,7 @@ main:focus { outline: none; }
 .masthead, .footer-content { display: flex; align-items: center; justify-content: space-between; gap: .85rem 1.25rem; }
 .masthead { min-height: 4.5rem; }
 .masthead nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 0 clamp(.8rem, 2.45vw, 2.1rem); }
+.masthead > nav { margin-inline-start: auto; }
 .masthead a, .footer-content a {
   min-height: 2.75rem;
   display: inline-flex;
@@ -101,6 +103,17 @@ main:focus { outline: none; }
   white-space: nowrap;
 }
 .masthead .wordmark:hover { background: #383838; }
+.masthead .language-switch {
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-inline: .78rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--ink);
+  font-size: .84rem;
+  white-space: nowrap;
+}
+.masthead .language-switch:hover { border-color: var(--ink); }
 .mark { width: .31rem; height: .31rem; border-radius: 50%; background: currentColor; flex: none; }
 
 .text-link, .button {
@@ -279,8 +292,9 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 39rem) {
-  .masthead { min-height: 4rem; }
-  .masthead nav { gap: 0 .62rem; }
+  .masthead { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding-top: .65rem; }
+  .masthead > .wordmark { justify-self: start; }
+  .masthead > nav { grid-area: 2 / 1 / auto / -1; margin-inline-start: 0; justify-content: start; gap: 0 clamp(.6rem, 3vw, 1.25rem); }
   .masthead nav a { font-size: .84rem; }
   .opening-actions { gap: .4rem .9rem; }
   .featured-grid { grid-template-columns: minmax(0, 1fr); }
@@ -324,8 +338,7 @@ main:focus { outline: none; }
 @keyframes rule-enter { from { transform: scaleX(0); } }
 
 @media (max-width: 23rem) {
-  .masthead { gap: .45rem; }
-  .masthead nav { gap: 0 .36rem; }
+  .masthead nav { gap: 0 .6rem; }
   .masthead nav a { font-size: .78rem; }
   .masthead .wordmark { gap: .32rem; padding-inline: .61rem; font-size: .72rem; }
 }
